@@ -1,26 +1,28 @@
 @import "tailwindcss";
+@import "daisyui/daisyui.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-base-content);
+  font-family:
+    "Segoe UI Variable Display", "Aptos", "Trebuchet MS", "Segoe UI",
+    sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-primary) 22%, white);
+}
+
+[data-theme="light"] {
+  --color-primary: oklch(61% 0.18 244);
+  --color-primary-content: oklch(98% 0.01 250);
+  --color-secondary: oklch(58% 0.17 191);
+  --color-secondary-content: oklch(98% 0.01 200);
+  --color-accent: oklch(72% 0.16 149);
+  --color-accent-content: oklch(20% 0.03 160);
+  --radius-box: 1.5rem;
+  --radius-field: 1rem;
 }
